@@ -1,0 +1,13 @@
+/* things to find */
+.quest-btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ink);background:none;cursor:pointer;font-size:.92rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;transition:background .2s}
+.quest-btn:hover{background:rgba(var(--ink-rgb),.07)}
+.quest-btn.all{color:#14261E;background:var(--amber);border-color:var(--amber)}
+#quest{position:fixed;inset:68px var(--pad) auto auto;margin:0;width:min(340px,calc(100vw - 2*var(--pad)));border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:22px;box-shadow:0 22px 50px -22px rgba(var(--shade-rgb),.5)}
+#quest h3{margin:0 0 4px}
+#quest ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+#quest li{display:grid;grid-template-columns:22px 1fr;gap:10px;color:var(--mute);font-size:.94rem;line-height:1.4}
+#quest li i{width:20px;height:20px;border-radius:50%;border:1.5px dashed rgba(var(--ink-rgb),.4);margin-top:1px}
+#quest li b{display:block;color:var(--ink);font-weight:600}
+#quest li em{font-style:normal;font-weight:500;color:var(--teal);margin-left:8px}
+#quest li.got i{border:0;background:var(--teal)}
+#quest li.got i::after{content:"";display:block;width:5px;height:9px;border:solid var(--paper);border-width:0 2px 2px 0;transform:translate(7px,4px) rotate(45deg)}

@@ -1,0 +1,19 @@
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(var(--ink-rgb),.26);background:var(--raise);cursor:pointer;transition:border-color .2s}
+.chips button:hover{border-color:var(--ink)}
+
+/* tools constellation */
+.orbit{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+#orb{width:100%;aspect-ratio:1/.84;display:block;cursor:grab;touch-action:pan-y}
+#orb:active{cursor:grabbing}
+.orbit .side h3{font:700 1.9rem/1.1 var(--display);font-variation-settings:"wdth" 110;margin:0 0 8px}
+.orbit .side>p{color:var(--mute);min-height:3.3em;margin:0 0 6px}
+.chips.tight button{padding:0 13px;font-size:.9rem}
+.chips button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.grp{margin-top:18px}
+.grp h4{margin:0 0 8px;font:500 .92rem var(--body);color:var(--mute)}
+.grp h4 i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--c)}
+
+@media (max-width:860px){
+  .orbit{grid-template-columns:minmax(0,1fr)}
+}

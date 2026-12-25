@@ -1,0 +1,13 @@
+/* the sea and the layers over it */
+#sea{position:fixed;inset:0;width:100%;height:100%;z-index:-3;display:block}
+.sky{position:fixed;inset:-8%;z-index:-2;pointer-events:none;mix-blend-mode:multiply;animation:drift 20s ease-in-out infinite alternate;
+  background:radial-gradient(48% 44% at 76% 30%,#C6E9D6,transparent 72%),radial-gradient(40% 38% at 14% 16%,#E2DCF6,transparent 72%),radial-gradient(38% 34% at 90% 80%,#FCE2C8,transparent 72%)}
+@keyframes drift{to{translate:-3% 2%;scale:1.06}}
+[data-theme="dark"] .sky{mix-blend-mode:screen;background:radial-gradient(48% 44% at 76% 30%,rgba(40,150,105,.32),transparent 72%),radial-gradient(40% 38% at 14% 16%,rgba(117,102,196,.24),transparent 72%),radial-gradient(38% 34% at 90% 80%,rgba(222,124,18,.13),transparent 72%)}
+.veil{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--paper);opacity:var(--veil,0)}
+.no-gl #sea{display:none}
+.no-gl .sky{mix-blend-mode:normal;animation:none;inset:0;background:radial-gradient(rgba(var(--ink-rgb),.22) 1.3px,transparent 1.7px) 0 0/20px 20px;-webkit-mask:linear-gradient(transparent 15%,#000 60%);mask:linear-gradient(transparent 15%,#000 60%)}
+.no-gl .hint{display:none}       /* no water to move across */
+@media (prefers-reduced-motion:reduce){
+  .sky{animation:none!important}
+}

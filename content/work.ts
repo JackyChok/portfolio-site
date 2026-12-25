@@ -1,0 +1,75 @@
+export const work = {
+  heading: "Things I built",
+  lede: "Most of my work lives inside company systems, so I show how it moves instead of linking to code.",
+  coffeespace: {
+    meta: "2026 to now, CoffeeSpace",
+    title: "AI that writes candidate emails, with a recruiter in the loop",
+    text: "A recruiter talks to many candidates at once. The engine reads each reply and drafts the answer, and a person approves it before it goes out.",
+    flowLabel: "How it works",
+    flow: [
+      "A candidate replies by email",
+      "AI works out what kind of reply it is",
+      "AI drafts the answer from the role and the profile",
+      "A recruiter reviews it in a queue, edits if needed, and sends",
+      "It goes out in the same email thread",
+      "No answer? A follow-up is drafted for later",
+    ],
+  },
+  lilo: {
+    title: "LILO, a Slack agent for the loan teams",
+    text: "Engineers ask a question in Slack. LILO reads the docs, code, tickets and logs, then answers in the thread.",
+    button: "Send a question through",
+    log: [
+      "Engineer asks in Slack",
+      "LILO picks which tools to use",
+      "Reads docs, code, tickets, logs",
+      "Answers in the thread",
+    ],
+    diagram: {
+      label: "Diagram: a question goes from Slack to the LILO agent, which reads Confluence, GitHub, Jira and Datadog, then answers in Slack.",
+      slack: "Slack",
+      agent: "LILO",
+      agentSub: "AWS Bedrock",
+      sources: ["Confluence", "GitHub", "Jira", "Datadog"],
+    },
+  },
+  sim: {
+    title: "Built to fail safely",
+    text: "On a loans team every job is someone's money. Take the payments service down and watch what happens to the jobs.",
+    takeDown: "Take Payments down",
+    bringBack: "Bring Payments back",
+    sendOne: "Send one job",
+    stats: { done: "paid out", waiting: "waiting safely", lost: "lost" },
+    notes: {
+      healthy: "Payments is healthy. Jobs flow straight through.",
+      failing: "Calls are failing. The worker retries, and the job goes back in the queue.",
+      open: "Breaker open. The worker stops calling Payments and keeps every job in the queue.",
+      draining: "Payments is back. The queue drains and nothing was lost.",
+    },
+    diagram: {
+      label: "Diagram: jobs flow from the app through the loan API and a queue to a worker, which calls the payments service.",
+      app: "App",
+      api: "Loan API",
+      queue: "Queue",
+      queueSub: "{n} waiting",
+      worker: "Worker",
+      breakerClosed: "breaker closed",
+      breakerOpen: "breaker open",
+      payments: "Payments",
+    },
+  },
+  notes: [
+    {
+      title: "Cron jobs that failed silently, replaced",
+      text: "I moved background jobs to Temporal workflows that retry on their own and leave a trace when they do.",
+    },
+    {
+      title: "Databases changed under live traffic",
+      text: "Upgraded DocumentDB from v4 to v5 with no downtime, and set up the loan domain's first PostgreSQL.",
+    },
+    {
+      title: "Load tested before the big launch",
+      text: "Found the memory and connection-pool limits early, tuned the replicas, and the API stayed up through the peak.",
+    },
+  ],
+};

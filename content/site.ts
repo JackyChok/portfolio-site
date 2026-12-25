@@ -1,0 +1,56 @@
+// Page-wide words: top bar, hero, tape, stories, the Ask Halo heading, contact and footer.
+export const site = {
+  name: "Jacky Chok",
+  title: "Jacky Chok",
+  description: "I'm a founding engineer at CoffeeSpace in Kuala Lumpur. I build the AI workflows that help startups hire.",
+  linkedin: "https://www.linkedin.com/in/ming-jie-chok/",
+  github: "https://github.com/JackyChok",
+  navLabel: "Sections",
+  nav: [
+    { href: "#journey", label: "Journey" },
+    { href: "#work", label: "Work" },
+    { href: "#projects", label: "Projects" },
+    { href: "#tools", label: "Tools" },
+    { href: "#now", label: "Right now" },
+    { href: "#life", label: "Off the clock" },
+    { href: "#ask", label: "Ask" },
+    { href: "#contact", label: "Contact" },
+  ],
+  hero: {
+    actions: [
+      { href: "#work", label: "See what I built" },
+      { href: "#journey", label: "Read how I got here" },
+    ],
+    readerGroupLabel: "Rewrite the intro for a reader",
+    readingAs: "Reading as",
+    hint: "Move your cursor across the water.",
+    hintTouch: "Touch the water.",
+  },
+  tape: ["Founding engineer", "Backend", "AI agents", "Photos", "Kuala Lumpur", "Monash"],
+  stories: {
+    listLabel: "Stories",
+    all: "All photos",
+    dialogLabel: "Story",
+    close: "Close story",
+    previous: "Previous",
+    next: "Next",
+  },
+  ask: {
+    heading: "Ask Halo",
+    lede: "Halo, my bot, answers for me. For now it knows three questions, and I wrote the answers myself.",
+    empty: "Pick a question below.",
+  },
+  contact: {
+    heading: "Get in touch",
+    lede: "The quickest way to reach me is a message on LinkedIn.",
+    linkedinButton: "Message me on LinkedIn",
+    githubButton: "See my GitHub",
+  },
+  footer: {
+    note: "© {year} Jacky Chok",
+    navLabel: "Elsewhere",
+    linkedinLabel: "LinkedIn",
+    githubLabel: "GitHub",
+  },
+  notFound: { heading: "This page isn't here.", link: "Back to the start" },
+};

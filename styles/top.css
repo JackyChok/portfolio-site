@@ -1,0 +1,17 @@
+.top{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;gap:10px;align-items:center;padding:12px var(--pad);border-bottom:1px solid transparent;transition:background .25s,border-color .25s}
+.scrolled .top{background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
+.mark{font:700 1.05rem var(--display);font-variation-settings:"wdth" 125;text-decoration:none;padding:10px 0;margin-right:auto}
+.top nav{display:flex;gap:2px}
+.top nav a{padding:10px 12px;border-radius:999px;text-decoration:none;font-size:.94rem;color:var(--mute);transition:color .2s,background .2s}
+.top nav a:hover{color:var(--ink);background:rgba(var(--ink-rgb),.07)}
+
+/* light and dark switch */
+.theme-btn{flex:none;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--ink);background:none;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.theme-btn:hover{background:rgba(var(--ink-rgb),.07)}
+.theme-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.theme-btn .sun,[data-theme="dark"] .theme-btn .moon{display:none}
+[data-theme="dark"] .theme-btn .sun{display:block}
+
+@media (max-width:860px){
+  .top nav{display:none}
+}

@@ -1,0 +1,8 @@
+/* about me */
+.about img{display:block;width:100%;height:auto;margin-top:22px;border-radius:18px;border:1px solid var(--line)}
+.about p{font-size:1.12rem;max-width:58ch;margin:0 0 18px}
+.about p:last-child{margin-bottom:0}
+@media (max-width:860px){
+  .about .head{margin-bottom:28px}
+  .about img{max-width:420px}
+}

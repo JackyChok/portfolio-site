@@ -1,0 +1,35 @@
+/* story rings in the hero */
+.stories{display:flex;gap:16px;overflow-x:auto;margin:0;padding:10px 4px 6px;list-style:none;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.stories button,.stories a{background:none;border:0;padding:4px;cursor:pointer;text-decoration:none;display:grid;justify-items:center;gap:8px;width:98px;white-space:nowrap;font-size:.88rem;color:var(--mute);border-radius:12px}
+.stories button:hover,.stories a:hover{color:var(--ink)}
+.ring{width:68px;height:68px;border-radius:50%;padding:3px;display:grid;background:conic-gradient(from 210deg,var(--teal),var(--violet),var(--amber),var(--teal));transition:transform .25s}
+.stories button:hover .ring,.stories a:hover .ring{transform:scale(1.06)}
+.ring i{border-radius:50%;border:3px solid var(--paper);background:var(--g)}
+.ring b{border-radius:50%;border:3px solid var(--paper);background:var(--card);color:var(--ink);display:grid;place-items:center;font:700 1.05rem var(--display)}   /* the last ring: how many photos the gallery holds */
+
+/* story viewer */
+dialog#story{border:0;padding:0;background:transparent;color:#fff;max-width:none;max-height:none;width:min(420px,100vw);height:min(760px,100dvh);overflow:visible}
+dialog#story::backdrop{background:rgba(var(--shade-rgb),.82)}
+.card{position:relative;width:100%;height:100%;border-radius:22px;overflow:hidden;background:var(--g);display:flex;flex-direction:column}
+.card::after{content:"";position:absolute;inset:40% 0 0 0;background:linear-gradient(transparent,rgba(2,6,18,.9));pointer-events:none}
+.card::before{content:"";position:absolute;inset:0 0 80% 0;background:linear-gradient(rgba(2,6,18,.55),transparent);pointer-events:none}   /* bars and title stay readable on a bright photo */
+.card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:scale-down;opacity:0;pointer-events:none}
+.card>img.whole{opacity:1;-webkit-backdrop-filter:blur(22px) brightness(.55);backdrop-filter:blur(22px) brightness(.55)}
+.bars{display:flex;gap:4px;padding:12px 12px 0;position:relative;z-index:3}
+.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.bars b{display:block;height:100%;width:0;background:#fff}
+.bars .done b{width:100%}
+.bars .now b{animation:fill 4.5s linear forwards}
+@keyframes fill{to{width:100%}}
+.card header{display:flex;align-items:center;gap:10px;padding:12px 12px 0 16px;position:relative;z-index:3}
+.card header strong{flex:1;font-weight:600}
+.card header button{width:44px;height:44px;border:0;border-radius:50%;background:rgba(2,6,18,.35);cursor:pointer;display:grid;place-items:center}
+.cap{margin:auto 22px 34px;font:700 clamp(1.5rem,6vw,1.9rem)/1.15 var(--display);font-variation-settings:"wdth" 105;position:relative;z-index:1}
+.tap{position:absolute;top:70px;bottom:0;width:50%;background:none;border:0;cursor:pointer;z-index:2}
+.tap.prev{left:0}.tap.next{right:0}
+
+@media (prefers-reduced-motion:reduce){
+  .ring{transition:none}
+  .bars .now b{animation:none;width:100%}
+}

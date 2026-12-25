@@ -1,0 +1,20 @@
+/* off the clock */
+.life{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:52px}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px;padding:6px}
+.photos figure{position:relative;margin:0;padding:8px 8px 10px;background:#fff;border-radius:4px;box-shadow:0 1px 2px rgba(var(--shade-rgb),.14),0 14px 28px -16px rgba(var(--shade-rgb),.45);rotate:var(--r);cursor:grab;font-size:.86rem;color:#536158;user-select:none;-webkit-user-select:none;transition:rotate .3s,scale .3s,translate .45s cubic-bezier(.3,1.3,.5,1)}
+.photos figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;margin-bottom:8px}
+.photos figure:hover{scale:1.03}
+.photos figure.held{cursor:grabbing;scale:1.06;rotate:0deg;transition:rotate .2s,scale .2s;box-shadow:0 2px 4px rgba(var(--shade-rgb),.14),0 30px 44px -18px rgba(var(--shade-rgb),.5)}
+.under{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:18px}
+.under p{margin:0;flex:1 1 260px}
+.stack3{display:grid;gap:36px;align-content:start}
+/* no prints yet: the blocks share the width instead of leaving the photo column empty */
+.stack3:only-child{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));column-gap:52px}
+
+@media (max-width:860px){
+  .life{grid-template-columns:minmax(0,1fr)}
+  .photos{gap:16px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .photos figure{transition:none}
+}

@@ -1,0 +1,47 @@
+/* work */
+.lilo{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);border:1px solid var(--line);border-radius:24px;background:var(--card);overflow:hidden}
+.scroller{overflow-x:auto;display:grid;align-items:center}
+.lilo svg{width:100%;height:auto;display:block}
+.lilo .side{padding:30px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.lilo .side p{margin:0;color:var(--mute)}
+.log{font:400 .88rem/1.6 var(--mono);color:var(--mute);margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.log li.on{color:var(--teal);font-weight:500}
+.node rect{fill:var(--raise);stroke:rgba(var(--ink-rgb),.28)}
+.node.hub rect{stroke:var(--teal);stroke-width:2}
+.node text{fill:var(--ink);font:500 15px var(--body)}
+.node .sub{fill:var(--mute);font-size:13px}
+.wire{fill:none;stroke:rgba(var(--ink-rgb),.32);stroke-width:1.5;stroke-dasharray:4 6}
+.packet{fill:var(--amber);opacity:0}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:44px}
+.notes article{border-top:1px solid var(--line);padding-top:18px}
+.notes p{margin:6px 0 0;color:var(--mute)}
+
+/* feature card with its numbered steps */
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding:34px}
+.feat h3{font:700 1.5rem/1.15 var(--display);font-variation-settings:"wdth" 108;margin:6px 0 10px;overflow-wrap:anywhere}
+.feat .btn{margin-top:18px}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:f}
+.flow li{counter-increment:f;display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--raise);font-size:.96rem;line-height:1.35}
+.flow li::before{content:counter(f);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);font:600 .82rem var(--body)}
+.flow li:last-child{border-style:dashed;background:none}
+/* in the preview .tile comes after .feat and sets the padding; globals.css loads first here, so say it again */
+.tile.feat{padding:24px}
+
+/* failure simulator */
+.lilo.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);margin-top:14px}
+.lilo.flip .side{border-left:0;border-right:1px solid var(--line)}
+.stats{display:flex;gap:26px;margin:6px 0 0}
+.stats div{display:grid}
+.stats dt{order:2;font-size:.88rem;color:var(--mute)}
+.stats dd{margin:0;font:700 1.8rem/1.1 var(--display);font-variant-numeric:tabular-nums}
+.node.down rect{stroke:var(--red);fill:color-mix(in srgb,var(--red) 20%,var(--raise))}
+.packet.bad{fill:var(--red)}
+
+@media (max-width:860px){
+  .lilo,.lilo.flip,.feat{grid-template-columns:minmax(0,1fr)}
+  .feat{padding:24px;gap:26px}
+  .lilo .side{border-left:0;border-top:1px solid var(--line)}
+  .lilo.flip .side{border-right:0;border-top:0;border-bottom:1px solid var(--line)}
+  .lilo svg{max-width:340px;margin:10px auto}
+  .notes{grid-template-columns:minmax(0,1fr)}
+}

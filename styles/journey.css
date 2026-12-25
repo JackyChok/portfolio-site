@@ -1,0 +1,27 @@
+/* journey */
+.trail-wrap{position:relative;padding-left:38px;--p:0}
+.trail-wrap::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.trail-wrap::after{content:"";position:absolute;left:7px;top:8px;width:2px;height:calc((100% - 16px)*var(--p));background:linear-gradient(var(--teal),var(--amber))}
+.trail-dot{position:absolute;left:0;top:calc(8px + (100% - 16px)*var(--p));width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 6px rgba(224,122,16,.18)}
+.trail{list-style:none;margin:0;padding:0;display:grid;gap:34px}
+.trail li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;align-items:baseline}
+.trail time{color:var(--mute);font-variant-numeric:tabular-nums}
+.trail p{margin:0;color:var(--mute);max-width:60ch}
+
+/* the award medal: stacked discs give the coin its edge */
+.medal{float:right;width:62px;height:62px;margin:0 0 8px 18px;padding:0;border:0;background:none;cursor:pointer;perspective:420px}
+.coin{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:coin 8s linear infinite}
+.coin i,.coin b{position:absolute;inset:0;border-radius:50%}
+.coin i{background:#A8570A}
+.coin i:nth-child(1){transform:translateZ(-3px)}.coin i:nth-child(2){transform:translateZ(-2px)}.coin i:nth-child(3){transform:translateZ(-1px)}.coin i:nth-child(5){transform:translateZ(1px)}.coin i:nth-child(6){transform:translateZ(2px)}.coin i:nth-child(7){transform:translateZ(3px)}
+.coin b{display:grid;place-items:center;transform:translateZ(4px);backface-visibility:hidden;background:radial-gradient(circle at 32% 28%,#FFE2A8,#F0A232 55%,#D9821A);box-shadow:inset 0 0 0 3px rgba(255,255,255,.45),inset 0 0 0 5px rgba(168,87,10,.5);color:#8A4A08;font:700 .86rem var(--display)}
+.coin b svg{width:30px;height:30px}
+.coin .side-b{transform:rotateY(180deg) translateZ(4px)}
+@keyframes coin{to{transform:rotateY(360deg)}}
+
+@media (max-width:860px){
+  .trail li{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media (prefers-reduced-motion:reduce){
+  .coin{animation:none!important;transform:rotateY(-24deg)}
+}

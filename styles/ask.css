@@ -1,0 +1,8 @@
+/* ask Halo; the chips come from tools.css */
+.chat{border:1px solid var(--line);border-radius:24px;background:var(--card);padding:24px;max-width:780px}
+.thread{display:flex;flex-direction:column;gap:12px;min-height:96px;margin-bottom:20px}
+.thread:empty::before{content:attr(data-empty);color:var(--mute)}
+.msg{max-width:60ch;padding:12px 16px;border-radius:16px;margin:0}
+.msg.q{align-self:flex-end;background:var(--ink);color:var(--paper)}
+.thread .sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.msg.a{align-self:flex-start;background:var(--leaf)}

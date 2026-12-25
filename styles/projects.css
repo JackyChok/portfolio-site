@@ -1,0 +1,58 @@
+/* projects. The .feat card and its steps are shared with the work section, see work.css */
+.duo h3,.det h3{font:700 1.5rem/1.15 var(--display);font-variation-settings:"wdth" 108;margin:6px 0 10px;overflow-wrap:anywhere}
+.duo .btn{margin-top:18px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.duo .tile{padding:30px}
+.det{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:40px;align-items:center;padding:34px;margin-top:14px}
+/* in the preview .tile comes after .det and sets the padding; globals.css loads first here, so say it again */
+.tile.det{padding:24px}
+.strip{display:grid;grid-template-columns:10.5em minmax(0,1fr) 6.2em;align-items:center;gap:14px;padding:9px 0;border-top:1px solid var(--line)}
+.strip>span:last-child{color:var(--mute);font-size:.92rem;text-align:right}
+.track{position:relative;height:26px;background:linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat,linear-gradient(rgba(var(--ink-rgb),.55),rgba(var(--ink-rgb),.55)) 50% 0/1px 100% no-repeat}
+.track i{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--teal);opacity:.55}
+.track i:hover{opacity:1;outline:2px solid var(--ink);outline-offset:1px}
+.strip.axis{border-top:0;padding-top:2px;color:var(--mute);font-size:.88rem}
+.strip.axis .track{height:auto;background:none;display:flex;justify-content:space-between}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.shot{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-bottom:1px solid var(--line)}
+.shot figcaption{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 22px}
+.shot figcaption small{display:block;color:var(--mute);font-size:.92rem}
+.shot figcaption>a{flex:none;font-weight:600}
+.shot a:focus-visible,.zoom-open:focus-visible{outline-offset:-3px}   /* the frame clips anything outside it */
+/* the picture that opens full size */
+.shot>a{display:block}                                                 /* an inline link round a picture draws no ring */
+.zoom-open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.zoom{padding:0;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.zoom::backdrop{background:rgba(var(--shade-rgb),.82)}
+.zoom>div{width:max-content}
+.zoom form{position:sticky;left:12px;top:12px;width:max-content;height:0;z-index:1}
+.zoom .btn{margin:12px 0 0 12px;background:var(--card)}
+.shot .zoom img{width:auto;max-width:none;aspect-ratio:auto;border:0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px;margin-top:52px}
+.langs{margin-top:52px}
+.bar{display:flex;height:14px;gap:2px;margin:14px 0 12px}
+.bar i{background:var(--c);border-radius:3px}
+.keys{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:0 0 10px;padding:0;font-size:.92rem}
+.keys i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:8px}
+.dice{width:48px;height:48px;border:0;background:none;padding:0;cursor:pointer;perspective:300px;display:inline-grid;place-items:center}
+.cube{position:relative;width:34px;height:34px;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(-26deg) rotateX(var(--x,0deg)) rotateY(var(--y,0deg));transition:transform .9s cubic-bezier(.2,.9,.3,1)}
+.cube .f{position:absolute;inset:0;display:grid;place-items:center;background:var(--raise);border:1.5px solid var(--ink);border-radius:6px;color:var(--ink);backface-visibility:hidden}
+.cube svg{width:26px;height:26px}
+.f1{transform:translateZ(17px)}.f6{transform:rotateY(180deg) translateZ(17px)}.f2{transform:rotateY(90deg) translateZ(17px)}.f5{transform:rotateY(-90deg) translateZ(17px)}.f3{transform:rotateX(90deg) translateZ(17px)}.f4{transform:rotateX(-90deg) translateZ(17px)}
+/* cards and prints lean toward the cursor */
+.tilt{transform:perspective(900px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .25s ease-out}
+
+@media (max-width:860px){
+  .duo,.det,.shots,.pair{grid-template-columns:minmax(0,1fr)}
+  .strip{grid-template-columns:minmax(0,1fr) auto}
+  .strip .track{grid-column:1/-1;grid-row:2}
+  .strip.axis>b,.strip.axis>span:last-child{display:none}
+  .pair{gap:40px}
+  /* a wide picture with a zoom: crop to its middle column, where the job cards are */
+  .zoom-open{overflow:hidden}
+  .shot .zoom-open img{width:230%;max-width:none;margin-left:-65.7%}
+}
+@media (prefers-reduced-motion:reduce){
+  .cube,.tilt{transition:none}
+}
