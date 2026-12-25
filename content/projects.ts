@@ -128,6 +128,6 @@ export const projects: {
       { label: "JavaScript 8%", share: 7.6 },
       { label: "Everything else", share: 19.3 },
     ],
-    note: "Real numbers, counted by file size across 13 public repos. Most of the Python is LeetCode practice.",
+    note: "Real numbers, counted by file size across 13 public repos, not counting this site. Most of the Python is LeetCode practice.",
   },
 };
